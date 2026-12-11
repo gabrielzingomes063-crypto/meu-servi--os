@@ -1,378 +1,1166 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gabriel Dev | Criação de Sites Profissionais</title>
+<meta name="theme-color" content="#080b12">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<title>Gabriel Digital Studio | Web & Creative</title>
+<meta name="description" content="Gabriel Digital Studio. Desenvolvimento de sites, design digital, landing pages e conteúdo estratégico.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-scroll-behavior:smooth;
+:root {
+  --bg:#080b12;
+  --surface:#101621;
+  --surface2:#151e2b;
+  --white:#f5f7fb;
+  --muted:#9ba7b8;
+  --blue:#5b8cff;
+  --cyan:#56e0d0;
+  --border:rgba(255,255,255,.09);
 }
 
-body{
-background:#030712;
-color:#fff;
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
-header{
-position:fixed;
-top:0;
-width:100%;
-background:rgba(0,0,0,.85);
-backdrop-filter:blur(10px);
-padding:20px 8%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-z-index:999;
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
 
-.logo{
-font-size:32px;
-font-weight:800;
-color:#22c3ff;
+a {
+  color:inherit;
+  text-decoration:none;
 }
 
-nav a{
-color:white;
-text-decoration:none;
-margin-left:25px;
-font-weight:500;
+button { font:inherit; }
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
 }
 
-nav a:hover{
-color:#22c3ff;
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(8,11,18,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
 
-.hero{
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-background:linear-gradient(135deg,#020617,#0f172a);
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
-.hero h1{
-font-size:70px;
-margin-bottom:20px;
+.logo {
+  font:700 23px 'Space Grotesk';
+  letter-spacing:-1px;
 }
 
-.hero span{
-color:#22c3ff;
+.logo span { color:var(--blue); }
+
+.nav-links {
+  display:flex;
+  gap:30px;
+  font-size:13px;
+  color:var(--muted);
 }
 
-.hero p{
-max-width:900px;
-font-size:22px;
-margin:auto;
-line-height:1.8;
+.nav-links a:hover { color:white; }
+
+.nav-button {
+  background:white;
+  color:#080b12;
+  padding:12px 19px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
 }
 
-.btn{
-display:inline-block;
-margin-top:30px;
-padding:18px 40px;
-background:#22c3ff;
-color:#000;
-font-weight:700;
-text-decoration:none;
-border-radius:50px;
-transition:.3s;
+.menu {
+  display:none;
+  color:white;
+  border:0;
+  background:none;
+  font-size:27px;
+  cursor:pointer;
 }
 
-.btn:hover{
-transform:translateY(-5px);
+.hero {
+  min-height:760px;
+  display:flex;
+  align-items:center;
+  padding:140px 0 100px;
+  position:relative;
+  overflow:hidden;
 }
 
-section{
-padding:100px 8%;
+.hero::before {
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  background:#356eea;
+  opacity:.14;
+  filter:blur(150px);
+  right:-180px;
+  top:50px;
+  pointer-events:none;
 }
 
-.titulo{
-text-align:center;
-font-size:45px;
-margin-bottom:60px;
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
 }
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
+.hero-content { position:relative; z-index:2; }
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:30px;
+  color:#c7d5ed;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:28px;
 }
 
-.card{
-background:#111827;
-padding:30px;
-border-radius:20px;
-transition:.4s;
+.dot {
+  width:7px;
+  height:7px;
+  background:var(--cyan);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--cyan);
 }
 
-.card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 40px rgba(34,195,255,.2);
+h1 {
+  font:700 clamp(43px,6vw,72px)/1.08 'Space Grotesk';
+  letter-spacing:-3px;
+  margin-bottom:25px;
 }
 
-.card h3{
-margin-bottom:15px;
-color:#22c3ff;
+.gradient {
+  background:linear-gradient(100deg,#6594ff,#62e2d2);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
-.portfolio{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:25px;
+.hero-content p {
+  color:var(--muted);
+  max-width:540px;
+  line-height:1.9;
+  font-size:16px;
 }
 
-.projeto{
-background:#111827;
-padding:30px;
-border-radius:20px;
+.buttons {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:32px;
 }
 
-.projeto h3{
-color:#22c3ff;
-margin-bottom:10px;
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 22px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+  border:1px solid var(--border);
 }
 
-.sobre{
-background:#0f172a;
-text-align:center;
+.primary {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
 }
 
-.sobre p{
-max-width:900px;
-margin:auto;
-line-height:2;
-font-size:18px;
+.primary:hover {
+  transform:translateY(-4px);
+  background:#3e72e8;
 }
 
-.estatisticas{
-display:flex;
-justify-content:center;
-gap:50px;
-flex-wrap:wrap;
-margin-top:50px;
+.outline:hover {
+  background:white;
+  color:#080b12;
 }
 
-.numero{
-font-size:45px;
-font-weight:800;
-color:#22c3ff;
+.hero-visual {
+  position:relative;
+  perspective:1000px;
 }
 
-.contato{
-text-align:center;
+.hero-visual img {
+  width:100%;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 35px 90px rgba(0,0,0,.5);
+  transform:rotateY(-8deg) rotateX(3deg);
 }
 
-.whatsapp{
-position:fixed;
-bottom:20px;
-right:20px;
-background:#25d366;
-width:65px;
-height:65px;
-border-radius:50%;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:32px;
-text-decoration:none;
-color:white;
+.floating-card {
+  position:absolute;
+  bottom:-25px;
+  left:-25px;
+  padding:18px 22px;
+  background:#141d2b;
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 15px 40px #0008;
+  font-size:13px;
 }
 
-footer{
-background:#000;
-text-align:center;
-padding:30px;
+.floating-card strong {
+  display:block;
+  font-size:17px;
+  margin-bottom:5px;
 }
 
-@media(max-width:768px){
-
-.hero h1{
-font-size:42px;
+.hero-note {
+  margin-top:60px;
+  color:#758399;
+  font-size:11px;
+  letter-spacing:3px;
 }
 
-.hero p{
-font-size:17px;
+section {
+  padding:105px 0;
+  border-top:1px solid var(--border);
 }
 
-.titulo{
-font-size:32px;
+.section-label {
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:15px;
 }
 
-nav{
-display:none;
+.section-title {
+  font:700 clamp(32px,5vw,48px)/1.15 'Space Grotesk';
+  letter-spacing:-2px;
+  margin-bottom:18px;
 }
 
+.section-description {
+  color:var(--muted);
+  max-width:620px;
+  line-height:1.8;
+  margin-bottom:45px;
 }
 
+/* SERVICES */
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.service-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:14px;
+  transition:.3s;
+}
+
+.service-card:hover {
+  transform:translateY(-7px);
+  border-color:var(--blue);
+  background:var(--surface2);
+}
+
+.service-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#5b8cff20;
+  color:#82a8ff;
+  font-size:23px;
+  margin-bottom:24px;
+}
+
+.service-card h3 {
+  font:600 19px 'Space Grotesk';
+  margin-bottom:12px;
+}
+
+.service-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* PORTFOLIO */
+
+#projetos { background:#0a0e17; }
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:28px;
+}
+
+.project {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.project:hover {
+  transform:translateY(-8px);
+  border-color:#5b8cff80;
+  box-shadow:0 25px 60px #0005;
+}
+
+.mockup-area {
+  height:340px;
+  background:radial-gradient(circle at 50% 40%,#253d65,#101723 70%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  padding:25px;
+}
+
+.mockup-area::before {
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  background:#5187ff;
+  filter:blur(100px);
+  opacity:.17;
+}
+
+.device {
+  position:relative;
+  z-index:2;
+  width:90%;
+  background:#171d27;
+  border:5px solid #343d4b;
+  border-bottom-width:9px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 25px 55px #0009;
+  transition:.5s;
+}
+
+.project:hover .device {
+  transform:scale(1.045) translateY(-5px);
+}
+
+.browser-bar {
+  height:20px;
+  background:#242d3a;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:0 9px;
+}
+
+.browser-bar i {
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#78859a;
+}
+
+.device img {
+  width:100%;
+  display:block;
+  height:220px;
+  object-fit:cover;
+}
+
+.mobile {
+  position:absolute;
+  z-index:4;
+  width:100px;
+  height:205px;
+  right:9%;
+  bottom:18px;
+  border:5px solid #9ca9bc;
+  border-radius:17px;
+  background:#111;
+  overflow:hidden;
+  box-shadow:0 20px 40px #0009;
+  transition:.5s;
+}
+
+.project:hover .mobile {
+  transform:translateY(-10px) rotate(4deg);
+}
+
+.mobile img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.project-info {
+  padding:27px;
+}
+
+.project-info small {
+  color:var(--blue);
+  letter-spacing:2px;
+  font-size:10px;
+}
+
+.project-info h3 {
+  font:600 23px 'Space Grotesk';
+  margin:10px 0;
+}
+
+.project-info p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.project-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:19px;
+}
+
+.project-tags span {
+  background:#202b3c;
+  color:#c7d6ee;
+  padding:7px 11px;
+  font-size:10px;
+  border-radius:5px;
+}
+
+.project-link {
+  display:inline-block;
+  margin-top:22px;
+  color:#8fb0ff;
+  font-size:13px;
+  font-weight:700;
+}
+
+.project-link:hover { color:white; }
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+}
+
+.about-image img {
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+
+.about-text p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:25px;
+}
+
+.skills span {
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px 13px;
+  font-size:11px;
+  color:#cbd7e9;
+}
+
+/* PROCESS */
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.step {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+}
+
+.step-number {
+  color:var(--blue);
+  font:700 35px 'Space Grotesk';
+  margin-bottom:18px;
+}
+
+.step h3 {
+  font:600 17px 'Space Grotesk';
+  margin-bottom:12px;
+}
+
+.step p {
+  font-size:12px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+/* CONTACT */
+
+.contact-box {
+  background:linear-gradient(120deg,#172849,#101c2c);
+  border:1px solid #5b8cff50;
+  border-radius:20px;
+  padding:70px 30px;
+  text-align:center;
+}
+
+.contact-box h2 {
+  font:700 clamp(32px,5vw,49px) 'Space Grotesk';
+  letter-spacing:-2px;
+  margin-bottom:18px;
+}
+
+.contact-box p {
+  color:#b5c2d7;
+  max-width:550px;
+  margin:auto;
+  line-height:1.8;
+}
+
+.contact-buttons {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+footer {
+  padding:30px 0;
+  border-top:1px solid var(--border);
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+footer p,.socials {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.socials {
+  display:flex;
+  gap:20px;
+}
+
+.socials a:hover { color:var(--blue); }
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-visual { max-width:600px; margin:25px auto 0; }
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .steps { grid-template-columns:repeat(2,1fr); }
+  .about-grid { gap:35px; }
+}
+
+@media(max-width:650px) {
+  nav { height:68px; }
+  .menu { display:block; }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#0c111c;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open { display:flex; }
+  .nav-button { display:none; }
+  .hero { padding-top:120px; }
+  h1 { letter-spacing:-2px; }
+  section { padding:75px 0; }
+  .services-grid,.projects-grid,.about-grid,.steps {
+    grid-template-columns:1fr;
+  }
+  .mockup-area { height:290px; }
+  .device img { height:190px; }
+  .about-image img { height:300px; }
+  .contact-box { padding:45px 20px; }
+  .footer-content { flex-direction:column; align-items:flex-start; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal { opacity:1; transform:none; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-
-<div class="logo">GABRIEL DEV</div>
-
+<div class="container">
 <nav>
+<a href="#inicio" class="logo">GABRIEL<span>.</span></a>
+
+<button class="menu" id="menu" aria-label="Abrir menu">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#inicio">Início</a>
 <a href="#servicos">Serviços</a>
-<a href="#portfolio">Portfólio</a>
+<a href="#projetos">Projetos</a>
 <a href="#sobre">Sobre</a>
 <a href="#contato">Contato</a>
-</nav>
+</div>
 
+<a href="#contato" class="nav-button">Vamos conversar ↗</a>
+</nav>
+</div>
 </header>
 
-<section class="hero">
+<main>
 
-<div>
+<!-- HERO -->
 
-<h1>Eu Crio <span>Sites Que Vendem</span></h1>
+<section class="hero" id="inicio">
+<div class="container">
+<div class="hero-grid">
+
+<div class="hero-content reveal">
+
+<div class="tag">
+<span class="dot"></span>
+GABRIEL DIGITAL STUDIO
+</div>
+
+<h1>
+Ideias que se tornam
+<span class="gradient">experiências digitais.</span>
+</h1>
 
 <p>
-Desenvolvimento de sites profissionais, landing pages,
-posts inteligentes para redes sociais, identidade visual
-e soluções digitais para empresas que querem crescer.
+Olá, sou Gabriel. Desenvolvo sites modernos, experiências
+digitais e conteúdos estratégicos para marcas que querem
+construir uma presença forte no mundo online.
 </p>
 
-<a href="#contato" class="btn">
-SOLICITAR ORÇAMENTO
-</a>
+<div class="buttons">
+<a href="#projetos" class="btn primary">Ver projetos ↗</a>
+<a href="#contato" class="btn outline">Solicitar orçamento</a>
+</div>
+
+<div class="hero-note">
+DESIGN · TECNOLOGIA · ESTRATÉGIA
+</div>
 
 </div>
 
+<div class="hero-visual reveal">
+<img
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1100"
+alt="Ambiente profissional de desenvolvimento web">
+
+<div class="floating-card">
+<strong>Digital Experience</strong>
+<span>Ideias transformadas em projetos.</span>
+</div>
+</div>
+
+</div>
+</div>
 </section>
+
+<!-- SERVIÇOS -->
 
 <section id="servicos">
+<div class="container">
 
-<h2 class="titulo">Meus Serviços</h2>
+<div class="section-label">O que eu faço</div>
 
-<div class="cards">
+<h2 class="section-title">
+Soluções digitais para<br>marcas e negócios.
+</h2>
 
-<div class="card">
-<h3>🌐 Desenvolvimento Web</h3>
-<p>
-Sites profissionais, modernos e responsivos para empresas,
-lojas e prestadores de serviço.
+<p class="section-description">
+Criatividade, tecnologia e estratégia trabalhando juntas
+para criar experiências digitais de qualidade.
 </p>
-</div>
 
-<div class="card">
-<h3>📈 Marketing Digital</h3>
-<p>
-Criação de posts inteligentes para aumentar
-o engajamento e as vendas.
-</p>
-</div>
+<div class="services-grid">
 
-<div class="card">
-<h3>🎨 Design Profissional</h3>
-<p>
-Artes, banners, logos e identidade visual para sua marca.
-</p>
-</div>
+<article class="service-card reveal">
+<div class="service-icon">⌘</div>
+<h3>Desenvolvimento Web</h3>
+<p>Sites profissionais, institucionais e responsivos para empresas e profissionais.</p>
+</article>
 
-<div class="card">
-<h3>🚀 Landing Pages</h3>
-<p>
-Páginas focadas em gerar contatos e vendas.
-</p>
-</div>
+<article class="service-card reveal">
+<div class="service-icon">◈</div>
+<h3>Landing Pages</h3>
+<p>Páginas estratégicas para apresentar serviços, produtos e captar contatos.</p>
+</article>
+
+<article class="service-card reveal">
+<div class="service-icon">✳</div>
+<h3>Posts Inteligentes</h3>
+<p>Conteúdos criativos e estratégicos para fortalecer a comunicação nas redes sociais.</p>
+</article>
+
+<article class="service-card reveal">
+<div class="service-icon">✦</div>
+<h3>Design Digital</h3>
+<p>Layouts, artes e materiais visuais com uma identidade moderna.</p>
+</article>
+
+<article class="service-card reveal">
+<div class="service-icon">◎</div>
+<h3>Identidade Visual</h3>
+<p>Conceitos visuais para ajudar marcas a construir uma comunicação consistente.</p>
+</article>
+
+<article class="service-card reveal">
+<div class="service-icon">↗</div>
+<h3>Soluções Digitais</h3>
+<p>Projetos personalizados para melhorar a apresentação de negócios.</p>
+</article>
 
 </div>
-
+</div>
 </section>
 
-<section id="portfolio">
+<!-- PROJETOS -->
 
-<h2 class="titulo">Portfólio</h2>
+<section id="projetos">
+<div class="container">
 
-<div class="portfolio">
+<div class="section-label">Portfólio selecionado</div>
 
-<div class="projeto">
-<h3>Site Empresarial</h3>
-<p>Projeto moderno para apresentação de empresa.</p>
-</div>
+<h2 class="section-title">
+Projetos apresentados<br>em cada detalhe.
+</h2>
 
-<div class="projeto">
-<h3>Landing Page</h3>
-<p>Página otimizada para geração de clientes.</p>
-</div>
-
-<div class="projeto">
-<h3>Loja Virtual</h3>
-<p>Design moderno e otimizado para vendas.</p>
-</div>
-
-</div>
-
-</section>
-
-<section class="sobre" id="sobre">
-
-<h2 class="titulo">Sobre Mim</h2>
-
-<p>
-Sou desenvolvedor web e designer digital.
-Ajudo empresas e empreendedores a se destacarem
-na internet com sites modernos, rápidos e profissionais.
-Meu objetivo é transformar ideias em resultados.
+<p class="section-description">
+Conceitos demonstrativos de experiências digitais,
+com apresentações para computadores e dispositivos móveis.
 </p>
 
-<div class="estatisticas">
+<div class="projects-grid">
 
-<div>
-<div class="numero">50+</div>
-Projetos
+<!-- PROJETO 1 -->
+
+<article class="project reveal">
+
+<div class="mockup-area">
+
+<div class="device">
+<div class="browser-bar">
+<i></i><i></i><i></i>
+</div>
+<img
+src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
+alt="Conceito de e-commerce">
 </div>
 
-<div>
-<div class="numero">100%</div>
-Dedicação
-</div>
-
-<div>
-<div class="numero">24h</div>
-Suporte
+<div class="mobile">
+<img
+src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500"
+alt="Visualização mobile da loja">
 </div>
 
 </div>
 
-</section>
-
-<section class="contato" id="contato">
-
-<h2 class="titulo">Vamos Trabalhar Juntos?</h2>
-
+<div class="project-info">
+<small>CONCEITO 01 · E-COMMERCE</small>
+<h3>Digital Store</h3>
 <p>
-Solicite seu orçamento agora mesmo.
+Uma experiência de loja virtual moderna, com apresentação
+de produtos e foco em uma navegação intuitiva.
 </p>
 
-<a class="btn" href="https://wa.me/5585000000000">
-CHAMAR NO WHATSAPP
+<div class="project-tags">
+<span>Web Design</span>
+<span>UX/UI</span>
+<span>Responsivo</span>
+</div>
+
+<a href="#contato" class="project-link">Quero um projeto assim ↗</a>
+</div>
+
+</article>
+
+<!-- PROJETO 2 -->
+
+<article class="project reveal">
+
+<div class="mockup-area">
+
+<div class="device">
+<div class="browser-bar">
+<i></i><i></i><i></i>
+</div>
+<img
+src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000"
+alt="Conceito de site empresarial">
+</div>
+
+<div class="mobile">
+<img
+src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500"
+alt="Versão mobile empresarial">
+</div>
+
+</div>
+
+<div class="project-info">
+<small>CONCEITO 02 · EMPRESARIAL</small>
+<h3>Business Experience</h3>
+<p>
+Apresentação corporativa para empresas que desejam
+uma presença digital organizada e profissional.
+</p>
+
+<div class="project-tags">
+<span>Institucional</span>
+<span>Design</span>
+<span>Web</span>
+</div>
+
+<a href="#contato" class="project-link">Quero um projeto assim ↗</a>
+</div>
+
+</article>
+
+<!-- PROJETO 3 -->
+
+<article class="project reveal">
+
+<div class="mockup-area">
+
+<div class="device">
+<div class="browser-bar">
+<i></i><i></i><i></i>
+</div>
+<img
+src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000"
+alt="Conceito de restaurante">
+</div>
+
+<div class="mobile">
+<img
+src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500"
+alt="Versão mobile do restaurante">
+</div>
+
+</div>
+
+<div class="project-info">
+<small>CONCEITO 03 · GASTRONOMIA</small>
+<h3>Restaurant Experience</h3>
+<p>
+Site de restaurante com identidade visual,
+apresentação de cardápio e canais de atendimento.
+</p>
+
+<div class="project-tags">
+<span>Restaurante</span>
+<span>Web Design</span>
+<span>Mobile</span>
+</div>
+
+<a href="#contato" class="project-link">Quero um projeto assim ↗</a>
+</div>
+
+</article>
+
+<!-- PROJETO 4 -->
+
+<article class="project reveal">
+
+<div class="mockup-area">
+
+<div class="device">
+<div class="browser-bar">
+<i></i><i></i><i></i>
+</div>
+<img
+src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=1000"
+alt="Conceito de comunicação social">
+</div>
+
+<div class="mobile">
+<img
+src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=500"
+alt="Conteúdo para redes sociais no celular">
+</div>
+
+</div>
+
+<div class="project-info">
+<small>CONCEITO 04 · SOCIAL MEDIA</small>
+<h3>Creative Social</h3>
+<p>
+Conceito de comunicação visual para marcas
+que desejam fortalecer sua presença nas redes.
+</p>
+
+<div class="project-tags">
+<span>Social Media</span>
+<span>Branding</span>
+<span>Conteúdo</span>
+</div>
+
+<a href="#contato" class="project-link">Quero um projeto assim ↗</a>
+</div>
+
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+<div class="container">
+
+<div class="about-grid">
+
+<div class="about-image reveal">
+<img
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+alt="Ambiente de trabalho tecnológico">
+</div>
+
+<div class="about-text reveal">
+
+<div class="section-label">Sobre mim</div>
+
+<h2 class="section-title">Prazer, sou Gabriel.</h2>
+
+<p>
+Sou apaixonado por tecnologia, criatividade e pelo
+universo digital. Gosto de transformar ideias em
+projetos que tenham propósito e utilidade.
+</p>
+
+<p>
+Meu objetivo é desenvolver soluções com boa apresentação,
+funcionalidade e atenção à experiência de cada pessoa
+que utiliza o projeto.
+</p>
+
+<p>
+Estou sempre buscando aprender, evoluir e entregar
+trabalhos cada vez melhores.
+</p>
+
+<div class="skills">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>Web Design</span>
+<span>UX/UI</span>
+<span>Design Digital</span>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROCESSO -->
+
+<section id="processo">
+<div class="container">
+
+<div class="section-label">Meu processo</div>
+<h2 class="section-title">Da ideia à experiência.</h2>
+
+<p class="section-description">
+Cada projeto segue etapas organizadas para alcançar
+um resultado consistente.
+</p>
+
+<div class="steps">
+
+<article class="step reveal">
+<div class="step-number">01</div>
+<h3>Conversa</h3>
+<p>Entendo a necessidade e os objetivos do projeto.</p>
+</article>
+
+<article class="step reveal">
+<div class="step-number">02</div>
+<h3>Planejamento</h3>
+<p>Organizo as ideias e defino a direção visual.</p>
+</article>
+
+<article class="step reveal">
+<div class="step-number">03</div>
+<h3>Desenvolvimento</h3>
+<p>Transformo o planejamento em uma experiência digital.</p>
+</article>
+
+<article class="step reveal">
+<div class="step-number">04</div>
+<h3>Entrega</h3>
+<p>Apresento o resultado e realizo os ajustes combinados.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- CONTATO -->
+
+<section id="contato">
+<div class="container">
+
+<div class="contact-box reveal">
+
+<div class="section-label">Vamos criar algo juntos?</div>
+
+<h2>Sua próxima ideia<br>começa aqui.</h2>
+
+<p>
+Tem um projeto em mente ou precisa melhorar sua
+presença digital? Entre em contato e vamos conversar.
+</p>
+
+<div class="contact-buttons">
+
+<a class="btn primary"
+href="https://wa.me/55SEUDDDSEUNUMERO"
+target="_blank"
+rel="noopener noreferrer">
+WhatsApp ↗
 </a>
 
+<a class="btn outline"
+href="https://www.instagram.com/SEU_INSTAGRAM/"
+target="_blank"
+rel="noopener noreferrer">
+Instagram ↗
+</a>
+
+</div>
+</div>
+</div>
 </section>
+
+</main>
 
 <footer>
+<div class="container">
+<div class="footer-content">
 
-© 2026 Gabriel Dev - Todos os direitos reservados.
+<a href="#inicio" class="logo">GABRIEL<span>.</span></a>
 
+<p>© <span id="year"></span> Gabriel Digital Studio. Todos os direitos reservados.</p>
+
+<div class="socials">
+<a href="https://www.instagram.com/SEU_INSTAGRAM/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://wa.me/55SEUDDDSEUNUMERO" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+
+</div>
+</div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/5585000000000">
-💬
-</a>
+<script>
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
