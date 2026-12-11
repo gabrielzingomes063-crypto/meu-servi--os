@@ -4,40 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Meu Serviços Digitais</title>
+<title>Gabriel Dev | Sites Profissionais</title>
 
 <style>
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial, sans-serif;
+font-family:'Segoe UI',sans-serif;
 }
 
 body{
-background:#0f172a;
+background:linear-gradient(135deg,#020617,#0f172a);
 color:white;
 }
 
 header{
-padding:20px;
-background:#020617;
-text-align:center;
-position:sticky;
-top:0;
+padding:25px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.2);
+backdrop-filter:blur(10px);
 }
 
-header h1{
+.logo{
+font-size:28px;
+font-weight:bold;
 color:#38bdf8;
 }
 
 .hero{
-padding:100px 20px;
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
 text-align:center;
+padding:20px;
 }
 
-.hero h2{
-font-size:50px;
+.hero h1{
+font-size:60px;
 margin-bottom:20px;
 }
 
@@ -49,57 +56,89 @@ color:#38bdf8;
 font-size:20px;
 max-width:700px;
 margin:auto;
+line-height:1.6;
 }
 
 .btn{
 display:inline-block;
 margin-top:30px;
-padding:15px 30px;
+padding:15px 35px;
 background:#38bdf8;
 color:black;
 text-decoration:none;
-border-radius:30px;
+border-radius:50px;
 font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
 }
 
 .servicos{
-padding:80px 20px;
-background:#1e293b;
+padding:100px 8%;
 }
 
-.servicos h2{
+.titulo{
 text-align:center;
-margin-bottom:40px;
+font-size:40px;
+margin-bottom:50px;
 }
 
 .cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
 }
 
 .card{
-background:#334155;
-padding:25px;
-width:300px;
+background:#1e293b;
+padding:30px;
 border-radius:15px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
 }
 
 .card h3{
 color:#38bdf8;
-margin-bottom:10px;
+margin-bottom:15px;
+}
+
+.sobre{
+padding:100px 8%;
+text-align:center;
+background:#111827;
+}
+
+.sobre p{
+max-width:800px;
+margin:auto;
+line-height:1.8;
 }
 
 .contato{
-padding:80px 20px;
+padding:100px 8%;
 text-align:center;
 }
 
 footer{
-background:#020617;
-padding:20px;
+padding:30px;
 text-align:center;
+background:black;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:38px;
+}
+
+.hero p{
+font-size:16px;
+}
 }
 </style>
 </head>
@@ -107,7 +146,86 @@ text-align:center;
 <body>
 
 <header>
-<h1>MEU SERVIÇOS DIGITAIS</h1>
+<div class="logo">GABRIEL DEV</div>
 </header>
 
-<section class="hero
+<section class="hero">
+<div>
+<h1>Criação de <span>Sites Profissionais</span></h1>
+
+<p>
+Transformo ideias em presença digital.
+Crio sites modernos, rápidos e profissionais para empresas,
+empreendedores e negócios que querem vender mais.
+</p>
+
+<a href="https://wa.me/5585988888888" class="btn">
+Solicitar Orçamento
+</a>
+</div>
+</section>
+
+<section class="servicos">
+
+<h2 class="titulo">Meus Serviços</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌐 Desenvolvimento de Sites</h3>
+<p>
+Sites modernos, rápidos e adaptados para celular.
+</p>
+</div>
+
+<div class="card">
+<h3>📲 Posts Inteligentes</h3>
+<p>
+Conteúdo estratégico para Instagram, Facebook e redes sociais.
+</p>
+</div>
+
+<div class="card">
+<h3>🎨 Design Profissional</h3>
+<p>
+Logos, banners, artes e identidade visual completa.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="sobre">
+
+<h2 class="titulo">Sobre Mim</h2>
+
+<p>
+Sou desenvolvedor web e criador digital.
+Meu foco é ajudar empresas e profissionais a se destacarem
+na internet com sites modernos, design profissional e
+marketing inteligente.
+</p>
+
+</section>
+
+<section class="contato">
+
+<h2 class="titulo">Vamos Conversar?</h2>
+
+<p>Entre em contato pelo WhatsApp e peça seu orçamento.</p>
+
+<br>
+
+<a href="https://wa.me/5585988888888" class="btn">
+Falar no WhatsApp
+</a>
+
+</section>
+
+<footer>
+© 2026 Gabriel Dev - Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
